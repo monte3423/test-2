@@ -11,6 +11,9 @@ export const COLORS = {
   cream: '#FAF3E0',
 };
 
+// Mock SSH Public Key for the "Developer" or "Signature" section
+export const SSH_PUBLIC_KEY = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC7qR3p8X8m7/zX7+X3...brownie-cafe-admin@production";
+
 export const MENU_ITEMS: MenuItem[] = [
   {
     id: 1,

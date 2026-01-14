@@ -1,8 +1,17 @@
 
-import React from 'react';
-import { Instagram, Send, MapPin, Phone, Clock, Mail } from 'lucide-react';
+import React, { useState } from 'react';
+import { Instagram, Send, MapPin, Phone, Clock, Mail, Key, Copy, Check } from 'lucide-react';
+import { SSH_PUBLIC_KEY } from '../constants';
 
 const Footer: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(SSH_PUBLIC_KEY);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <footer id="contacts" className="bg-[#3E2723] text-[#F5F1E8] pt-20 pb-10">
       <div className="container mx-auto px-6">
@@ -20,6 +29,26 @@ const Footer: React.FC = () => {
               <a href="#" className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#6F4E37] transition-all">
                 <Send size={20} />
               </a>
+            </div>
+            
+            {/* Developer/SSH Section */}
+            <div className="mt-12 p-4 bg-black/20 rounded-2xl border border-white/5">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest opacity-40">
+                  <Key size={14} />
+                  <span>Public SSH Key</span>
+                </div>
+                <button 
+                  onClick={copyToClipboard}
+                  className="p-1 hover:text-[#6F4E37] transition-colors"
+                  title="Скопировать ключ"
+                >
+                  {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
+                </button>
+              </div>
+              <div className="text-[10px] font-mono break-all opacity-30 select-all leading-tight">
+                {SSH_PUBLIC_KEY}
+              </div>
             </div>
           </div>
 
